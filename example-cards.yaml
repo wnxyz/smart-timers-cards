@@ -1,0 +1,58 @@
+# Copy ONE YAML document at a time into a manual dashboard card.
+# Replace the example status sensor with your actual entity ID.
+---
+type: custom:smart-timer-compact
+entity: sensor.living_room_lamp_timer_status
+icon: mdi:lamp
+show_countdown: true
+---
+type: custom:smart-timer-inline
+entity: sensor.living_room_lamp_timer_status
+icon: mdi:lamp
+control_mode: cycle
+---
+# Optional alternative controls for inline cards: dropdown, segmented or buttons.
+type: custom:smart-timer-inline
+entity: sensor.living_room_lamp_timer_status
+control_mode: segmented
+---
+type: custom:smart-timers-overview
+title: Smart Timers
+layout: inline
+show_countdown: true
+---
+# Main HA: exact Remote Home-Assistant prefix required.
+type: custom:smart-timers-overview
+title: Smart Timers
+layout: inline
+remote_prefixes:
+  - holiday_
+group_by_property: true
+property_names:
+  "": Home
+  holiday_: Holiday home
+show_countdown: true
+---
+type: custom:smart-timers-overview
+title: Active Overrides
+layout: inline
+overrides_only: true
+show_countdown: true
+remote_prefixes:
+  - holiday_
+group_by_property: true
+property_names:
+  "": Home
+  holiday_: Holiday home
+---
+# Original full card remains available.
+type: custom:smart-timer-card
+entity: sensor.living_room_lamp_timer_status
+show_windows: true
+---
+# Individual remote timer on the main HA.
+type: custom:smart-timer-inline
+entity: sensor.holiday_living_room_lamp_timer_status
+remote_prefixes:
+  - holiday_
+control_mode: cycle
